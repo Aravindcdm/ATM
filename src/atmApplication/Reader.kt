@@ -43,12 +43,23 @@ object Reader {
             try {
                 print(prompt)
                 val input : Double = readln().trim().toDouble()
-                if (input < 0.0) throw NegativeAmountException("Invalid input")
+                if (input <= 0.0) throw NegativeAmountException("Amount should be positive")
                 return input
             }   catch (e : NumberFormatException) {
                 println("Invalid input")
             } catch (e : NegativeAmountException) {
-                println("Amount should be positive")
+                println(e.message)
+            }
+        } while (true)
+    }
+    fun getAccountNo(prompt: String): AccountNumber {
+        do{
+            try {
+                print(prompt)
+                val input : String = readln().trim()
+                return AccountNumber(input)
+            }   catch (e : Exception) {
+                println(e.message)
             }
         } while (true)
     }

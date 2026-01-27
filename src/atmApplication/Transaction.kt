@@ -19,12 +19,11 @@ data class Transaction(
 //        TRANSFER_RECEIVED,
 //    }
 
-    sealed class TransactionType
-        data object DEPOSIT : TransactionType()
-        data object WITHDRAWAL : TransactionType()
-        data class TRANSFER_SENT(val from: String, val to: String) : TransactionType()
-        data class TRANSFER_RECEIVED(val from: String, val to: String) : TransactionType()
-
+    sealed interface TransactionType
+        data object DEPOSIT : TransactionType
+        data object WITHDRAWAL : TransactionType
+        data class TRANSFER_SENT(val from: AccountNumber, val to: AccountNumber) : TransactionType
+        data class TRANSFER_RECEIVED(val from: AccountNumber, val to: AccountNumber) : TransactionType
 
 
     override fun toString() = """
@@ -35,5 +34,4 @@ data class Transaction(
         Time   : ${time.format(DateTimeFormatter.ofPattern("hh:mm:ss a"))}
         -----------------------------
         """.trimIndent()
-// referred: https://medium.com/@arshamjafari85/mastering-date-and-time-handling-in-kotlin-35cc1192d226
 }

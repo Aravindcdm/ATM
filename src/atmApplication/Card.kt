@@ -2,7 +2,7 @@ package atmApplication
 
 import java.time.LocalDate
 
-class Card(
+data class Card(
     val cardNumber: Int,
     val account: Account,
     val expiryDate: LocalDate = LocalDate.now().plusYears(5),

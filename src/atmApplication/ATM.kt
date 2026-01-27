@@ -62,7 +62,7 @@ object ATM {
                 3. Withdraw
                 4. Fund Transfer
                 5. Mini Statement
-                6. Eject
+                0. Eject
                 Select: 
                 """.trimIndent()
             )
@@ -72,21 +72,19 @@ object ATM {
             3 -> Flow.WITHDRAW
             4 -> Flow.FUND_TRANSFER
             5 -> Flow.STATEMENT
-            6 -> Flow.EJECT
-            else -> Flow.CHOICE
+            0 -> Flow.EJECT
+            else -> Flow.CHOICE.also { println("Enter valid option") }
         }
     }
 
     private fun handleBalance() {
         val card = Session.card ?: return reset()
-
-        println("Available Balance: ${card.account.getBalance()}")
+        println(String.format("Available Balance: %.2f", card.account.getBalance()))
         currentFlow = Flow.CHOICE
     }
 
     private fun handleDeposit() {
         val card = Session.card ?: return reset()
-
         val amount = Reader.getAmount("Enter Amount: ")
         card.account.deposit(amount)
         println("$amount deposited successfully.")
@@ -101,6 +99,8 @@ object ATM {
             println("$amount withdrawn successfully.")
         } catch (e: InsufficientBalanceException) {
             println(e.message)
+        } catch (e: InvalidStateException) {
+            println(e.message)
         }
         currentFlow = Flow.CHOICE
     }
@@ -108,7 +108,7 @@ object ATM {
     private fun handleFundTransfer() {
         val senderCard = Session.card ?: return reset()
 
-        val targetAccountNumber = Reader.readLine("Enter destination account number: ")
+        val targetAccountNumber = Reader.getAccountNo("Enter destination account number: ")
         val receiverAccount = DataStore.findAccount(targetAccountNumber)
 
         if (receiverAccount == null) {
@@ -126,7 +126,6 @@ object ATM {
         } catch (e: InvalidStateException) {
             println("${e.message}")
         }
-
         currentFlow = Flow.CHOICE
     }
 
@@ -134,7 +133,7 @@ object ATM {
     private fun handleStatement() {
         val card = Session.card ?: return reset()
 
-        card.account.getStatement()
+        card.account.generateStatement()
         currentFlow = Flow.CHOICE
     }
 
@@ -186,7 +185,6 @@ object ATM {
 
         println("PIN reset successfully. Please login again.")
     }
-
 }
 
 
