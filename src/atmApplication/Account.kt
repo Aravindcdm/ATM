@@ -4,6 +4,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 //  if I keep this as data class, then balance, atm pin all these things gets exposed.
+//  more over, if I want to extend more accounts like savings, personal etc. by not keeping it as a data class.
 class Account(
     var user: User,
     val accountNumber: AccountNumber,

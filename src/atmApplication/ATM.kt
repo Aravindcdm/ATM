@@ -35,10 +35,11 @@ object ATM {
     private fun handleReadCard() {
         lateinit var card : Card
         try {
-            card = DataStore.findCard(Reader.readInt("Enter card number:")) ?: throw CardNotFoundException("ERROR: Card not found")
+            card = DataStore.findCard(Reader.readInt("Enter card number:"))
             while(true) {
                 if(card.verifyPin(Reader.readLine("Enter Pin: "))) {
                     Session.login(card)
+                    println(card)
                     currentFlow = Flow.CHOICE
                     break
                 }
