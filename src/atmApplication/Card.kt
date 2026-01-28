@@ -32,17 +32,28 @@ data class Card(
     }
 
     fun isExpired() = expiryDate.isBefore(LocalDate.now())
+//    override fun toString(): String {
+//        return """
+//        ____________________________________
+//       | Name        : %-20s |
+//       | Card Number : %-20s |
+//       | Expiry Date : %-20s |
+//        ____________________________________
+//    """.trimIndent().format(
+//            account.user.name,
+//            cardNumber,
+//            expiryDate
+//        )
+//    }
     override fun toString(): String {
         return """
-        ____________________________________
-       | Name        : %-20s |
-       | Card Number : %-20s |
-       | Expiry Date : %-20s |
-        ____________________________________
-    """.trimIndent().format(
-            account.user.name,
-            cardNumber,
-            expiryDate
-        )
+            ┌──────────────────────────────────┐
+            │           ATM CARD               │
+            ├──────────────────────────────────┤
+            │ Name        : ${account.user.name.padEnd(18)} │
+            │ Card Number : ${cardNumber.toString().padEnd(18)} │
+            │ Expiry Date : ${expiryDate.toString().padEnd(18)} │
+            └──────────────────────────────────┘
+        """.trimIndent()
     }
 }

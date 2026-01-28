@@ -80,7 +80,7 @@ object ATM {
 
     private fun handleBalance() {
         val card = Session.card ?: return reset()
-        println(String.format("Available Balance: %.2f", card.account.getBalance()))
+        println(String.format("Available Balance: ₹%.2f", card.account.getBalance()))
         currentFlow = Flow.CHOICE
     }
 
@@ -88,7 +88,7 @@ object ATM {
         val card = Session.card ?: return reset()
         val amount = Reader.getAmount("Enter Amount: ")
         card.account.deposit(amount)
-        println("$amount deposited successfully.")
+        println("₹$amount deposited successfully.")
         currentFlow = Flow.CHOICE
     }
 
@@ -97,7 +97,7 @@ object ATM {
         try {
             val amount = Reader.getAmount("Enter Amount: ")
             card.account.withdraw(amount)
-            println("$amount withdrawn successfully.")
+            println("₹$amount withdrawn successfully.")
         } catch (e: InsufficientBalanceException) {
             println(e.message)
         } catch (e: InvalidStateException) {
@@ -150,7 +150,7 @@ object ATM {
                     return
                 }
                 0 -> {
-                    currentFlow = Flow.END.also { println("End successfully.") }
+                    currentFlow = Flow.END.also { println("End successfully.\nThank You for visiting!") }
                     return
                 }
                 else -> println("Invalid option, try again.")

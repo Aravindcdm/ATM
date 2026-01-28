@@ -10,6 +10,7 @@ value class Pin(private val pin: String) {
             "Pin must be exactly 4 characters long"
         }
     }
-
+    fun matches(input: String): Boolean =
+        pin == input
     override fun toString(): String = pin
 }
