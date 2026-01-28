@@ -22,15 +22,15 @@ class Account(
     }
     fun withdraw(amount: Double) {
         if(this.balance < amount) throw InsufficientBalanceException("Insufficient balance")
-        if(todaySpent() + amount > DAILY_LIMIT) throw InvalidStateException("Daily Limit Exceeded.")
+        if(todaySpent() + amount > DAILY_LIMIT) throw InvalidStateException("Exceeds the Daily Limit.")
         this.balance -= amount
-        transactionHistory.add(Transaction(amount, Transaction.WITHDRAWAL))
+        transactionHistory.add(Transaction(amount, Transaction.WITHDRAW))
     }
     fun transferTo(receiver : Account, amount: Double) {
         if (this.accountNumber == receiver.accountNumber)
             throw InvalidStateException("Cannot transfer to same account")
         if (this.balance < amount) throw InsufficientBalanceException("Insufficient balance")
-        if(todaySpent() + amount > DAILY_LIMIT) throw InvalidStateException("Daily Limit Exceeded.")
+        if(todaySpent() + amount > DAILY_LIMIT) throw InvalidStateException("Exceeds the Daily Limit.")
         balance -= amount
         receiver.balance += amount
 
@@ -44,7 +44,7 @@ class Account(
         return this.atmPin == Pin(pin)
     }
     fun updatePin(pin : String){
-        this.atmPin = Pin(pin)
+            this.atmPin = Pin(pin)
     }
     fun generateStatement(){
         println("===============================================Statement===============================================")
@@ -71,7 +71,7 @@ class Account(
         transactionHistory
             .filter {
                 it.date == LocalDate.now() &&
-                        (it.type is Transaction.WITHDRAWAL || it.type is Transaction.TRANSFER_SENT)
+                        (it.type is Transaction.WITHDRAW || it.type is Transaction.TRANSFER_SENT)
             }
             .sumOf { it.amount }
 

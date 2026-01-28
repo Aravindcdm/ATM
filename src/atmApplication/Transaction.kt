@@ -21,7 +21,7 @@ data class Transaction(
 
     sealed interface TransactionType
         data object DEPOSIT : TransactionType
-        data object WITHDRAWAL : TransactionType
+        data object WITHDRAW : TransactionType
         data class TRANSFER_SENT(val from: AccountNumber, val to: AccountNumber) : TransactionType
         data class TRANSFER_RECEIVED(val from: AccountNumber, val to: AccountNumber) : TransactionType
 
@@ -35,3 +35,4 @@ data class Transaction(
         -----------------------------
         """.trimIndent()
 }
+

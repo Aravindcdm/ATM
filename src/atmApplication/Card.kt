@@ -27,8 +27,8 @@ data class Card(
     }
 
     fun resetPin(newPin: String) {
-        account.updatePin(newPin)
-        failedAttempts = 0
+            account.updatePin(newPin)
+            failedAttempts = 0
     }
 
     fun isExpired() = expiryDate.isBefore(LocalDate.now())

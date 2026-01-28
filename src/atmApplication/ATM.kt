@@ -107,32 +107,25 @@ object ATM {
 
     private fun handleFundTransfer() {
         val senderCard = Session.card ?: return reset()
-
-        val targetAccountNumber = Reader.getAccountNo("Enter destination account number: ")
-        val receiverAccount = DataStore.findAccount(targetAccountNumber)
-
-        if (receiverAccount == null) {
-            println("Account not found")
-            return
-        }
-
-        val amount = Reader.getAmount("Enter amount: ")
-
         try {
+            val targetAccountNumber = Reader.getAccountNo("Enter destination account number: ")
+            val receiverAccount = DataStore.findAccount(targetAccountNumber)
+            val amount = Reader.getAmount("Enter amount: ")
             senderCard.account.transferTo(receiverAccount, amount)
             println("Transfer successful")
+            currentFlow = Flow.CHOICE
         } catch (e: InsufficientBalanceException) {
             println(e.message)
         } catch (e: InvalidStateException) {
             println("${e.message}")
+        } catch (e: AccountNotFoundException) {
+            println("${e.message}")
         }
-        currentFlow = Flow.CHOICE
+        //currentFlow = Flow.CHOICE
     }
-
 
     private fun handleStatement() {
         val card = Session.card ?: return reset()
-
         card.account.generateStatement()
         currentFlow = Flow.CHOICE
     }
@@ -156,7 +149,7 @@ object ATM {
                     return
                 }
                 0 -> {
-                    currentFlow = Flow.END
+                    currentFlow = Flow.END.also { println("End successfully.") }
                     return
                 }
                 else -> println("Invalid option, try again.")
@@ -180,10 +173,16 @@ object ATM {
             }
         }
 
-        val newPin = Reader.readLine("Enter new PIN: ")
-        card.resetPin(newPin)
-
-        println("PIN reset successfully. Please login again.")
+        while (true) {
+            try {
+                val newPin = Reader.readLine("Enter new PIN: ")
+                card.resetPin(newPin)
+                println("PIN reset successfully. Please login again.")
+                break
+            } catch (e: Exception) {
+                println("ERROR: ${e.message}")
+            }
+        }
     }
 }
 

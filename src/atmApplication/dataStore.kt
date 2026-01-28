@@ -2,9 +2,8 @@ package atmApplication
 
 import java.time.LocalDate
 
-
 object DataStore {
-    private val accounts = mutableSetOf<Account>(
+    private val accounts = mutableListOf<Account>(
         Account(
             user = User(
                 1,
@@ -37,25 +36,25 @@ object DataStore {
     private val cards = mutableListOf(
         Card(
             1,
-            accounts.elementAt(0),
+            accounts[0],
         ),
         Card(
             2,
-            accounts.elementAt(1)
+            accounts[1]
         ),
         Card(
                 3,
-                accounts.elementAt(2),
+                accounts[2],
             expiryDate = LocalDate.now().minusDays(1) //    to check card expiry.
         )
     )
 
-    fun findCard(cardNo: Int): Card? {
+    fun findCard(cardNo: Int): Card {
         return cards.firstOrNull { it.cardNumber == cardNo } ?: throw CardNotFoundException("ERROR: Card not found")
     }
 
-    fun findAccount(accountNumber: AccountNumber): Account? =
+    fun findAccount(accountNumber: AccountNumber): Account =
         cards.map { it.account }
-            .firstOrNull { it.accountNumber == accountNumber }
+            .firstOrNull { it.accountNumber == accountNumber } ?: throw AccountNotFoundException("ERROR: Account not found")
 
 }
